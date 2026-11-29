@@ -4,6 +4,15 @@ local ADDON_NAME, ns = ...
 local P = Polypode -- dépendance obligatoire (## Dependencies: Polypode), chargée avant nous
 local L = ns.L
 
+-- Menu contextuel : celui de Polypode à la manette (P.ContextMenu, Polypode 2.35.0 : un menu de
+-- Blizzard ouvert par un addon y est bloqué), sinon celui de Blizzard.
+local function ContextMenu(owner, generator)
+	if P and P.ContextMenu then
+		return P.ContextMenu(owner, generator)
+	end
+	return MenuUtil.CreateContextMenu(owner, generator)
+end
+
 -- Addon compagnon de Polypode, indépendant : il ajoute son bouton « Photo » à la barre de
 -- titre de la fenêtre Polypode (P.AddTitleButton) et sa commande /poly photo
 -- (P.RegisterSlashCommand) ; désactivé dans la liste des AddOns, Polypode fonctionne sans lui.
@@ -647,7 +656,7 @@ local function BuildSettingsPanel()
 	if CreateSettingsButtonInitializer and layout and MenuUtil and MenuUtil.CreateContextMenu then
 		layout:AddInitializer(CreateSettingsButtonInitializer(L["Fond du mode photo"], L["Choisir le fond"],
 			function(button)
-				MenuUtil.CreateContextMenu(button, function(_, root)
+				ContextMenu(button, function(_, root)
 					BuildBackgroundMenu(root)
 				end)
 			end,

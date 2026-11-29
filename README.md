@@ -109,6 +109,7 @@ other language).*
 
 ## Version
 
+`1.3.3` : avec Polypode 2.35, ses menus passent par le menu de Polypode dans l'**interface manette** de Blizzard : plus de « Polypode a été bloqué à cause d'une action qui n'est utilisable que par l'IU de Blizzard » à leur fermeture. À la souris, rien ne change.
 `1.3.2` : licence libre **GNU GPL version 3** (fichier `LICENSE`).
 `1.3.1` : chemins des fichiers de langue compatibles macOS.
 `1.3.0` : Polypode Photo en anglais, allemand, espagnol, italien et portugais du Brésil, selon la langue choisie dans Polypode ; noms des écrans de chargement en anglais hors français. *Translated into English, German, Spanish, Italian and Brazilian Portuguese.*
