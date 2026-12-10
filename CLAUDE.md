@@ -26,6 +26,8 @@ d'existence des API récentes.
 
 ## Dépendances vers Polypode (API publique utilisée)
 
+`P.Font(nom)` (si présente, Polypode 2.36 : police du thème Polypode) : tous les noms d'objets de police du jeu (`CreateFontString`, `SetFontObject`) passent par la locale `Font = P.Font or function(name) return name end` de chaque fichier ; thème Polypode, objet de Polypode à la police choisie, changée à chaud ; sinon le nom tel quel.
+
 Langues (si présentes) : `P.NewLocale`, `P.AddTranslations` (Polypode 2.8), `P.OnLanguageApplied` (2.9).
 
 `P.AddTitleButton`, `P.optionsCategory` (parent du panneau d'options),

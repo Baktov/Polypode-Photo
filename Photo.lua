@@ -2,6 +2,7 @@
 
 local ADDON_NAME, ns = ...
 local P = Polypode -- dépendance obligatoire (## Dependencies: Polypode), chargée avant nous
+local Font = P.Font or function(name) return name end -- police du thème Polypode (Polypode 2.36)
 local L = ns.L
 
 -- Menu contextuel : celui de Polypode à la manette (P.ContextMenu, Polypode 2.35.0 : un menu de
@@ -212,7 +213,7 @@ local function Build()
 	shade:SetAllPoints()
 	shade:SetColorTexture(1, 1, 1, 1)
 
-	hint = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge")
+	hint = frame:CreateFontString(nil, "OVERLAY", Font("GameFontHighlightLarge"))
 	hint:SetPoint("TOP", 0, -30)
 	hint:SetText(L["Mode photo — clic gauche maintenu : tourner, clic droit maintenu : déplacer, "
 		.. "molette : zoomer, Échap pour revenir au jeu, Impr. écran pour une capture"])
@@ -272,9 +273,9 @@ local function GetModel(i)
 		model:RegisterForDrag("RightButton")
 		model:SetScript("OnDragStart", model.StartMoving)
 		model:SetScript("OnDragStop", model.StopMovingOrSizing)
-		local label = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge")
+		local label = frame:CreateFontString(nil, "OVERLAY", Font("GameFontNormalHuge"))
 		label:SetWordWrap(false)
-		local details = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+		local details = frame:CreateFontString(nil, "OVERLAY", Font("GameFontHighlight"))
 		details:SetWordWrap(false)
 		models[i] = { model = model, label = label, details = details }
 	end
@@ -535,7 +536,7 @@ local function CreateCheck(parent, label, field, anchor)
 	local text = check.Text or check.text
 	if text then
 		text:SetText(label)
-		text:SetFontObject("GameFontHighlight")
+		text:SetFontObject(Font("GameFontHighlight"))
 	end
 	check:SetChecked(PhotoSettings()[field])
 	check:SetScript("OnClick", function(self)
@@ -563,7 +564,7 @@ local function BuildOptions()
 	optionsFrame:Hide()
 	tinsert(UISpecialFrames, "PolypodePhotoOptions") -- Échap ferme la fenêtre
 
-	local title = optionsFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+	local title = optionsFrame:CreateFontString(nil, "OVERLAY", Font("GameFontNormal"))
 	title:SetPoint("TOPLEFT", 12, -12)
 	title:SetText(L["Options du mode photo"])
 	optionsFrame.TitleText = title
@@ -585,7 +586,7 @@ local function BuildOptions()
 	local petsCheck = previous
 
 	-- Fond : voile sombre ou un écran de chargement (menu Blizzard, défilant).
-	local bgLabel = optionsFrame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	local bgLabel = optionsFrame:CreateFontString(nil, "OVERLAY", Font("GameFontHighlight"))
 	bgLabel:SetPoint("TOPLEFT", petsCheck, "BOTTOMLEFT", 4, -10)
 	bgLabel:SetText(L["Fond :"])
 

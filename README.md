@@ -109,6 +109,7 @@ other language).*
 
 ## Version
 
+`1.4.0` : avec Polypode 2.36, les textes de ses fenêtres suivent l'option **Police du thème Polypode** (police du jeu, Alegreya Sans, Arial Narrow ou Fira Sans Light), changée tout de suite. Avec un autre thème, ou une version plus ancienne de Polypode, rien ne change.
 `1.3.3` : avec Polypode 2.35, ses menus passent par le menu de Polypode dans l'**interface manette** de Blizzard : plus de « Polypode a été bloqué à cause d'une action qui n'est utilisable que par l'IU de Blizzard » à leur fermeture. À la souris, rien ne change.
 `1.3.2` : licence libre **GNU GPL version 3** (fichier `LICENSE`).
 `1.3.1` : chemins des fichiers de langue compatibles macOS.
